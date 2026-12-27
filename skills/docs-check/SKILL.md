@@ -19,7 +19,7 @@ Run these checks, collecting findings as you go:
 
 ## 2. ARCHITECTURE vs reality
 - Do the layer/structure table and dependency rules still match the tree? Any new top-level dirs?
-- Do the build/run/test commands still work-look right (files referenced exist, script names valid)?
+- Do the build/run/test commands still look right (files referenced exist, script names valid)?
   Run cheap offline gates if available.
 - Known Quirks: any resolved (still documented) or new (TODO/FIXME/HACK added since) quirks?
 
@@ -34,8 +34,9 @@ Run these checks, collecting findings as you go:
   flag for release back to 🔲.
 - ✅ items: should have moved to CHANGELOG — flag lingerers.
 - Shipped features still listed as 🔲 (cross-check CHANGELOG).
-- **Finished branches still standing** — `git fetch --prune` then `git branch -r --merged origin/main`
-  and `git branch --merged main`: each merged branch other than main breaks rule 7 (he who creates a
+- **Finished branches still standing** — find the default branch first (`git symbolic-ref --short
+  refs/remotes/origin/HEAD`; it may be `master`), `git fetch --prune`, then `git branch -r --merged
+  origin/<default>` and `git branch --merged <default>`: each merged branch other than the default breaks rule 7 (he who creates a
   branch shall also destroy it). Report each with its creator; only the creator deletes it. If a
   delete is refused (auto mode can block it), give the user the exact `!` command to run instead.
 
@@ -43,6 +44,11 @@ Run these checks, collecting findings as you go:
 - Build/run/test block still matches ARCHITECTURE §8.
 - Hard rules still true (e.g. named singletons/modules still exist).
 - Doc pointer list matches the actual files in DOCS/.
+
+## 6. System version
+- Compare the `<!-- docs-system: X.Y.Z -->` stamp in `DOCS/README.md` with `version` in
+  `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. Older or missing → housekeeping finding: run
+  `/docs-update`. Do not do that update here, even with `--fix`.
 
 ## Report
 Group findings by severity:

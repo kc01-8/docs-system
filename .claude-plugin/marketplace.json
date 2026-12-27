@@ -7,7 +7,7 @@
     {
       "name": "docs-system",
       "source": "./",
-      "description": "Drop-in living-docs system: /docs-init scaffolds DOCS/ + CLAUDE.md for any project, /docs-check audits staleness, /docs-archive chunks the changelog."
+      "description": "Drop-in living-docs system: /docs-init scaffolds DOCS/ + CLAUDE.md for any project, /docs-check audits staleness, /docs-update updates a project in place, /docs-archive chunks the changelog."
     }
   ]
 }

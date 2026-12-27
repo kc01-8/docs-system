@@ -21,6 +21,17 @@ claude plugin install docs-system@docs-system
 Or from inside Claude Code: `/plugin` → browse → install `docs-system`. Installed at user scope, it
 works in every repository on your machine.
 
+## Updating
+
+```bash
+claude plugin marketplace update docs-system
+claude plugin update docs-system@docs-system
+```
+
+Restart Claude Code, then run `/docs-update` in each project that already uses docs-system. It brings
+the rules and scaffolding in that project up to the installed version **in place**: your architecture
+notes, module map, changelog entries and roadmap rows are left alone.
+
 ## Why agent-readable docs?
 
 AI coding assistants (Claude Code, and agentic coding tools generally) burn most of their context
@@ -48,13 +59,14 @@ docs-system solves both halves of the problem:
 | `DOCS/ROADMAP.md` | both | Planned work with a **claim convention** (Owner + branch, committed first) so collaborators never duplicate effort |
 | `DOCS/archive/` | both | Original design briefs + archived changelog chunks — history preserved forever |
 
-## Usage — three slash commands
+## Usage — four slash commands
 
 | Command | What it does |
 |---------|--------------|
 | `/docs-init` | Scaffold `DOCS/` + `CLAUDE.md` in the current repo. Analyzes the codebase to fill ARCHITECTURE and MODULE_MAP truthfully; marks what it can't know as `TODO(human)`. Safe on existing repos — merges, never clobbers. |
 | `/docs-init --local` | Same, but the generated docs are **gitignored** — private, per-machine documentation for repos whose upstream shouldn't carry agent docs. Off by default; collaborators and CI won't see the docs. |
 | `/docs-check` | Staleness audit: MODULE_MAP vs actual public symbols, CHANGELOG vs recent git history, roadmap claim hygiene, CLAUDE.md drift. Reports findings; fixes only when asked. |
+| `/docs-update` | Update an already-initialized project in place to the installed plugin version. Shows the planned edits first, changes only the text the system owns, and keeps your content and your adapted rules. |
 | `/docs-archive` | When the changelog passes 500 lines, cut the oldest entries into `DOCS/archive/CHANGELOG-archive-NN.md` as a standalone commit. |
 
 ## The seven rules the system enforces
@@ -101,15 +113,16 @@ two-person, two-Claude-Code workflow on a real project.
 skills/
   docs-init/SKILL.md    scaffold + generate
   docs-check/SKILL.md   staleness audit
+  docs-update/SKILL.md  in-place update of an initialized project
   docs-archive/SKILL.md changelog chunking
 templates/
   CLAUDE.md.tmpl
   DOCS/*.md.tmpl        the six doc templates
 ```
 
-Improving the system: edit the templates/skills here and reinstall (or `claude plugin marketplace
-update docs-system`) — every future `/docs-init` picks up the changes. Already-initialized projects
-own their generated docs; changes here don't retro-apply to them.
+Improving the system: edit the templates/skills here, bump `version` in `plugin.json`, and update the
+plugin (see [Updating](#updating)). Every future `/docs-init` picks up the changes, and
+already-initialized projects get them when you run `/docs-update` there.
 
 ## License
 

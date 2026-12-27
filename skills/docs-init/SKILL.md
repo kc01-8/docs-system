@@ -12,7 +12,7 @@ intent, remote URL, collaborator count), write an explicit `<!-- TODO(human): ..
 
 Templates live in `${CLAUDE_PLUGIN_ROOT}/templates/`. Placeholders are `{{LIKE_THIS}}`; HTML comments
 in the templates are generation guidance — follow them, then delete them from the output (keep the
-ones explicitly meant to survive, e.g. the "Older entries" pointer and format-hint comments in
+ones explicitly meant to survive, e.g. the version stamp, the "Older entries" pointer and format-hint comments in
 CHANGELOG/MODULE_MAP that say "update this in the same pass").
 
 ## Modes
@@ -44,8 +44,10 @@ per-machine docs for repos whose upstream shouldn't carry them. Use only when th
 ### 1. Pre-flight
 - Must be a git repo (if not, ask before `git init`).
 - Note which mode you're in (see Modes above); it changes steps 3, 5, and 6.
-- If `DOCS/` already exists, stop and ask: update-in-place (fill gaps, preserve their content) or
-  abort. Never overwrite existing docs wholesale.
+- If `DOCS/` already exists **and came from docs-system** (its README has a `<!-- docs-system: … -->`
+  stamp or the "Maintenance rules" list), stop and point at `/docs-update`, which updates it in place.
+- If `DOCS/` exists but is something else, stop and ask: fill gaps around their content, or abort.
+  Never overwrite existing docs wholesale.
 - If `CLAUDE.md` exists, you will **merge into it** (step 5), not replace it.
 
 ### 2. Analyze the codebase (skip to step 3 for an empty/new repo)
@@ -64,7 +66,9 @@ entries to be terse — terse and correct beats detailed and guessed.
 ### 3. Scaffold DOCS/
 Create `DOCS/` and `DOCS/archive/` and instantiate every template from
 `${CLAUDE_PLUGIN_ROOT}/templates/DOCS/` (drop the `.tmpl` suffix):
-- **README.md** — fill project name/description; keep the maintenance rules verbatim.
+- **README.md** — fill project name/description; keep the maintenance rules verbatim. Set
+  `{{DOCS_SYSTEM_VERSION}}` to `version` from `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. The
+  stamp comment survives: `/docs-update` reads it.
 - **ARCHITECTURE.md** — fill every section from your step-2 analysis. Empty repo: keep section
   skeleton with TODOs.
 - **MODULE_MAP.md** — one entry per source file with public symbols. Empty repo: skeleton + format
