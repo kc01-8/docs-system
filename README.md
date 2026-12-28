@@ -1,5 +1,7 @@
 # docs-system — Living Documentation for AI Coding Agents (Claude Code Plugin)
 
+**Created by [kc01-8](https://github.com/kc01-8).**
+
 **Auto-generate and maintain agent-readable documentation for any codebase.** docs-system is a
 [Claude Code](https://claude.com/claude-code) plugin that installs a complete documentation system —
 architecture docs, per-file module map, changelog, roadmap, and a `CLAUDE.md` with project-specific
@@ -126,7 +128,9 @@ already-initialized projects get them when you run `/docs-update` there.
 
 ## License
 
-[MIT](LICENSE) — use it anywhere, including commercial projects.
+[MIT](LICENSE) — use it anywhere, including commercial projects. If you copy or fork it, the licence asks you to keep the
+copyright notice: © 2026 [kc01-8](https://github.com/kc01-8). `/docs-init` puts a one-line credit at the end of `DOCS/README.md`,
+which you may remove from your project.
 
 ---
 

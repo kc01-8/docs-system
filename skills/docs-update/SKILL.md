@@ -13,7 +13,7 @@ that carries the new wording.** For stale project content, use `/docs-check`.
 
 | File | System-owned text (template: `${CLAUDE_PLUGIN_ROOT}/templates/…`) |
 |------|------|
-| `DOCS/README.md` | version stamp, "Start here" table, "The files" list, "Maintenance rules" |
+| `DOCS/README.md` | version stamp, "Start here" table, "The files" list, "Maintenance rules", the credit line at the end (if the project took it out, leave it out) |
 | `DOCS/CHANGELOG.md` | the header block, down to the first `---` |
 | `DOCS/ROADMAP.md` | "How to use this" and the Status legend |
 | `DOCS/ARCHITECTURE.md`, `MODULE_MAP.md`, `USER_MANUAL.md` | the quoted audience note under the title, and missing section headings |
