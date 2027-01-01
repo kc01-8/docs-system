@@ -1,7 +1,7 @@
 {
   "name": "docs-system",
   "description": "Drop-in living-docs system for any repo: agent-oriented ARCHITECTURE + MODULE_MAP, human USER_MANUAL, capped CHANGELOG with archival, ROADMAP with a claim convention, and CLAUDE.md hard rules. Skills: /docs-init (scaffold + generate), /docs-check (staleness audit), /docs-update (in-place update), /docs-archive (changelog chunking).",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "author": {
     "name": "kc01-8",
     "url": "https://github.com/kc01-8"

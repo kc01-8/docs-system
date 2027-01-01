@@ -15,6 +15,7 @@ date** — when you change behavior, APIs, files, or known issues, update the re
 | Checking what changed recently | [CHANGELOG.md](CHANGELOG.md) |
 | Planning work / seeing who's on what | [ROADMAP.md](ROADMAP.md) |
 | Curious about original design intent | [archive/](archive/) |
+| Working on something that has a look | [reference/](reference/), if it exists |
 
 ## The files
 
@@ -28,6 +29,8 @@ date** — when you change behavior, APIs, files, or known issues, update the re
   passes 500 lines (see its header).
 - **ROADMAP.md** — planned/desired features and the claim convention (set Owner + branch before you
   start) so collaborators don't duplicate work.
+- **reference/** — reference images, if there are any: `reference/CATEGORY/NAME.png`. They show what the user
+  means. Look at those that fit before you build or change how something looks. Only the user's wish changes them.
 - **archive/** — original design briefs/notes (historical; superseded by the live docs where they
   conflict) plus archived `CHANGELOG-archive-NN.md` chunks.
 
