@@ -30,7 +30,8 @@ date** — when you change behavior, APIs, files, or known issues, update the re
 - **ROADMAP.md** — planned/desired features and the claim convention (set Owner + branch before you
   start) so collaborators don't duplicate work.
 - **reference/** — reference images, if there are any: `reference/CATEGORY/NAME.png`. They show what the user
-  means. Look at those that fit before you build or change how something looks. Only the user's wish changes them.
+  means. CATEGORY is what it is a reference for. `NAME.tags` beside it, if there is one, says in a few words what is in the picture:
+  search those before opening any, and write one for each image you add. Look at those that fit before you build or change how something looks. Only the user's wish changes them.
 - **archive/** — original design briefs/notes (historical; superseded by the live docs where they
   conflict) plus archived `CHANGELOG-archive-NN.md` chunks.
 
